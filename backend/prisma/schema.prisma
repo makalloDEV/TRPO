@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Gender {
+  MALE
+  FEMALE
+}
+
+enum EducationLevel {
+  SECONDARY
+  VOCATIONAL
+  BACHELOR
+  MASTER
+}
+
+enum EmploymentType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+}
+
+model Vacancy {
+  id             Int            @id @default(autoincrement())
+  title          String
+  department     String
+  city           String
+  employmentType EmploymentType
+  description    String
+  requirements   String
+  createdAt      DateTime       @default(now())
+  candidates     Candidate[]
+}
+
+model Candidate {
+  id              Int            @id @default(autoincrement())
+  fullName        String
+  age             Int
+  gender          Gender
+  city            String
+  educationLevel  EducationLevel
+  experienceYears Int
+  currentPosition String
+  desiredSalary   Int
+  summary         String
+  phone           String
+  email           String
+  skills          String[]       @default([])
+  vacancyId       Int
+  vacancy         Vacancy        @relation(fields: [vacancyId], references: [id])
+  createdAt       DateTime       @default(now())
+
+  @@index([vacancyId])
+  @@index([city])
+}
+

@@ -1,0 +1,17 @@
+{
+  "name": "bank-candidate-matcher",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend",
+    "frontend-alt"
+  ],
+  "scripts": {
+    "dev:backend": "npm --workspace backend run start:dev",
+    "dev:frontend": "npm --workspace frontend run dev",
+    "dev:frontend-alt": "npm --workspace frontend-alt run dev",
+    "build": "npm --workspace backend run build && npm --workspace frontend run build && npm --workspace frontend-alt run build",
+    "db:up": "docker-compose up -d db",
+    "db:down": "docker-compose down"
+  }
+}

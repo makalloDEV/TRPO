@@ -1,0 +1,596 @@
+:root {
+  color-scheme: dark;
+  --bg: #061018;
+  --bg-deep: #02070b;
+  --panel: rgba(10, 20, 30, 0.86);
+  --line: rgba(122, 204, 181, 0.18);
+  --line-strong: rgba(110, 215, 255, 0.35);
+  --text: #ebf5f7;
+  --muted: #8da6b3;
+  --signal: #9df58f;
+  --cyan: #6ed7ff;
+  --amber: #ffbf69;
+  --danger: #ff7f7f;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.42);
+  font-family: "Bahnschrift SemiCondensed", "Segoe UI Variable", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(110, 215, 255, 0.18), transparent 28%),
+    radial-gradient(circle at top right, rgba(157, 245, 143, 0.12), transparent 24%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.control-room {
+  position: relative;
+  width: min(1600px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 28px 0 36px;
+}
+
+.grid-noise {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+.topbar,
+.dock-panel,
+.queue-panel,
+.dossier-panel {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+}
+
+.topbar {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  padding: 28px;
+  margin-bottom: 20px;
+  border-radius: 28px;
+}
+
+.micro-copy {
+  margin: 0 0 10px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--signal);
+}
+
+.topbar h1,
+.panel-heading h2,
+.dossier-card h3 {
+  margin: 0;
+  font-family: "Bahnschrift", "Trebuchet MS", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+.topbar h1 {
+  font-size: clamp(2.6rem, 5vw, 4.8rem);
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+.hero-summary {
+  max-width: 62ch;
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+.signal-strip {
+  display: grid;
+  gap: 14px;
+}
+
+.signal-card {
+  padding: 18px 20px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(135deg, rgba(13, 26, 36, 0.94), rgba(6, 13, 18, 0.9));
+  border-radius: 18px;
+}
+
+.signal-card span {
+  display: block;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+}
+
+.signal-card strong {
+  display: block;
+  margin-top: 10px;
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  color: var(--cyan);
+}
+
+.room-layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 380px) minmax(0, 1fr) minmax(320px, 380px);
+  gap: 20px;
+  align-items: start;
+}
+
+.dock-panel,
+.queue-panel,
+.dossier-panel {
+  border-radius: 26px;
+  padding: 22px;
+}
+
+.dock-panel,
+.dossier-panel {
+  position: sticky;
+  top: 24px;
+}
+
+.dock-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+}
+
+.dossier-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+}
+
+.panel-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.panel-heading h2 {
+  font-size: 1.7rem;
+  text-transform: uppercase;
+}
+
+.brief-form {
+  display: grid;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+}
+
+.brief-question {
+  display: grid;
+  gap: 8px;
+}
+
+.brief-question > span {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.brief-question input,
+.brief-question select,
+.skills-entry input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(2, 8, 13, 0.72);
+  color: var(--text);
+}
+
+.brief-question input::placeholder,
+.skills-entry input::placeholder {
+  color: rgba(235, 245, 247, 0.38);
+}
+
+.double-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.skills-console {
+  display: grid;
+  gap: 10px;
+}
+
+.skills-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+}
+
+.ghost-button,
+.primary-control,
+.secondary-control,
+.pager-button,
+.pager-number,
+.stream-card {
+  transition: transform 0.2s ease, opacity 0.2s ease, border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.ghost-button,
+.primary-control,
+.secondary-control,
+.pager-button,
+.pager-number {
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+
+.ghost-button,
+.secondary-control,
+.pager-button,
+.pager-number {
+  background: rgba(12, 27, 39, 0.86);
+  color: var(--text);
+}
+
+.ghost-button {
+  padding: 14px 16px;
+  border-radius: 14px;
+}
+
+.ghost-button:hover,
+.secondary-control:hover,
+.pager-button:hover,
+.pager-number:hover {
+  transform: translateY(-1px);
+  border-color: var(--line-strong);
+}
+
+.ghost-button:disabled,
+.primary-control:disabled,
+.secondary-control:disabled,
+.pager-button:disabled,
+.pager-number:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.skills-bank {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skills-hint {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.skill-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(110, 215, 255, 0.14);
+  border: 1px solid rgba(110, 215, 255, 0.24);
+  color: var(--cyan);
+}
+
+.skill-pill__remove {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font-size: 0.95rem;
+  padding: 0;
+}
+
+.action-row {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.primary-control,
+.secondary-control {
+  padding: 15px 18px;
+  border-radius: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.primary-control {
+  background: linear-gradient(135deg, var(--signal), #56d588);
+  color: #041109;
+  border-color: transparent;
+  font-weight: 700;
+}
+
+.queue-heading {
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+}
+
+.queue-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.88rem;
+}
+
+.alert-box {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(7, 15, 21, 0.78);
+  color: var(--muted);
+}
+
+.alert-box--error {
+  border-color: rgba(255, 127, 127, 0.45);
+  color: #ffc0c0;
+}
+
+.candidate-stream {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.stream-card {
+  width: 100%;
+  padding: 18px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, rgba(8, 17, 24, 0.96), rgba(7, 13, 18, 0.92));
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.stream-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--line-strong);
+}
+
+.stream-card--active {
+  border-color: rgba(157, 245, 143, 0.48);
+  box-shadow: inset 0 0 0 1px rgba(157, 245, 143, 0.18);
+}
+
+.stream-card__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: start;
+}
+
+.stream-card__vacancy {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--signal);
+  font-size: 0.76rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.stream-card strong {
+  display: block;
+  font-size: 1.12rem;
+}
+
+.stream-card__salary {
+  white-space: nowrap;
+  color: var(--amber);
+  font-weight: 700;
+}
+
+.stream-card__position {
+  margin: 10px 0 12px;
+  color: var(--muted);
+}
+
+.stream-card__meta,
+.stream-card__skills,
+.dossier-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stream-card__meta span,
+.stream-card__skills span,
+.dossier-skills span {
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.dossier-card {
+  display: grid;
+  gap: 16px;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+}
+
+.dossier-panel > .alert-box {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.dossier-badge {
+  width: fit-content;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 191, 105, 0.12);
+  color: var(--amber);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+}
+
+.dossier-card h3 {
+  font-size: 2rem;
+}
+
+.dossier-position,
+.dossier-summary {
+  margin: 0;
+  color: var(--muted);
+}
+
+.dossier-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.dossier-grid > div,
+.dossier-contacts > div {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.dossier-grid span,
+.dossier-contacts span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.dossier-contacts {
+  display: grid;
+  gap: 10px;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.pager-numbers {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pager-button,
+.pager-number {
+  padding: 12px 16px;
+  border-radius: 12px;
+}
+
+.pager-number--active {
+  background: linear-gradient(135deg, var(--cyan), #79ffd4);
+  border-color: transparent;
+  color: #031015;
+  font-weight: 700;
+}
+
+@media (max-width: 1380px) {
+  .room-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .dock-panel,
+  .dossier-panel {
+    position: static;
+  }
+
+  .dock-panel,
+  .dossier-panel {
+    max-height: none;
+    overflow: visible;
+  }
+
+  .brief-form,
+  .dossier-card,
+  .dossier-panel > .alert-box {
+    overflow: visible;
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .control-room {
+    width: min(100% - 20px, 100%);
+    padding-top: 20px;
+  }
+
+  .topbar,
+  .dock-panel,
+  .queue-panel,
+  .dossier-panel {
+    padding: 18px;
+    border-radius: 22px;
+  }
+
+  .double-row,
+  .skills-entry,
+  .dossier-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stream-card__head,
+  .queue-heading,
+  .pager {
+    flex-direction: column;
+  }
+}
